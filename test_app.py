@@ -166,6 +166,21 @@ class TestYouTubeDownloader(unittest.TestCase):
         os.remove(part_path)
         os.rmdir(temp_dir)
 
+    def test_auto_update_ytdlp(self):
+        import os
+        from run import update_ytdlp
+
+        # Test skip when environment variable is present
+        os.environ["SKIP_YTDLP_UPDATE"] = "1"
+        try:
+            self.assertFalse(update_ytdlp())
+        finally:
+            os.environ.pop("SKIP_YTDLP_UPDATE", None)
+
+        # Test execution completes without throwing
+        result = update_ytdlp(timeout=10)
+        self.assertIsInstance(result, bool)
+
 
 if __name__ == "__main__":
     unittest.main()
